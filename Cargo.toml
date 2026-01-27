@@ -3,6 +3,13 @@ name = "abs_str"
 version = "0.1.0"
 edition = "2024"
 
+authors = ["lino <lino_snsalias@outlook.com>"]
+description = "Abstract string traits"
+repository = "https://github.com/ljsnogard/abs_str-rs"
+keywords = ["traits", "string"]
+license = "MIT/Apache-2.0"
+readme = "README.md"
+
 [features]
 std = []
 default = ["std"]

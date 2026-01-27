@@ -1,5 +1,7 @@
 ﻿extern crate std;
 
+use core::iter;
+
 use crate::string_view::TrStringView;
 
 impl TrStringView<str> for std::string::String {
@@ -11,6 +13,11 @@ impl TrStringView<str> for std::string::String {
     #[inline]
     fn char_indices(&self) -> impl IntoIterator<Item = (usize, char)> {
         str::char_indices(self)
+    }
+
+    #[inline]
+    fn substrings_iter(&self) -> impl IntoIterator<Item = &str> {
+        iter::once(self.as_str())
     }
 
     #[inline]
