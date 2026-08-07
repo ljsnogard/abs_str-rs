@@ -5,19 +5,23 @@ use core::iter;
 use crate::string_view::TrStringView;
 
 impl TrStringView<str> for alloc::string::String {
+    type CharsIter<'f> = core::str::Chars<'f> where Self: 'f;
+    type CharIndicesIter<'f> = core::str::CharIndices<'f> where Self: 'f;
+    type SubstringsIter<'f> = core::iter::Once<&'f str> where Self: 'f;
+
     #[inline]
-    fn chars(&self) -> impl IntoIterator<Item = char> {
+    fn chars(&self) -> Self::CharsIter<'_> {
         str::chars(self)
     }
 
     #[inline]
-    fn char_indices(&self) -> impl IntoIterator<Item = (usize, char)> {
+    fn char_indices(&self) -> Self::CharIndicesIter<'_> {
         str::char_indices(self)
     }
 
     #[inline]
-    fn substrings_iter(&self) -> impl IntoIterator<Item = &str> {
-        iter::once(self.as_str())
+    fn substrings_iter(&self) -> Self::SubstringsIter<'_> {
+        iter::once(self)
     }
 
     #[inline]
