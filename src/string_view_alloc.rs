@@ -1,10 +1,10 @@
-﻿extern crate std;
+﻿extern crate alloc;
 
 use core::iter;
 
 use crate::string_view::TrStringView;
 
-impl TrStringView<str> for std::string::String {
+impl TrStringView<str> for alloc::string::String {
     #[inline]
     fn chars(&self) -> impl IntoIterator<Item = char> {
         str::chars(self)

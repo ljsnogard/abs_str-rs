@@ -19,20 +19,24 @@ where
         + Index<RangeInclusive<usize>, Output: TrStringView<TStr>>
         + Index<RangeToInclusive<usize>, Output: TrStringView<TStr>>
 {
-    /// See [`core::str::chars`](primitive@core::str#fn.chars) or
+    /// See [`core::str::chars`](https://doc.rust-lang.org/nightly/core/primitive.str.html#method.chars) or
     /// [`core::str::Chars`] for information.
     fn chars(&self) -> impl IntoIterator<Item = char>;
 
-    /// See [`core::str::char_indices`](primitive@core::str#fn.char_indices)
+    /// See [`core::str::char_indices`](https://doc.rust-lang.org/nightly/core/primitive.str.html#method.char_indices)
     /// or [`core::str::CharIndices`] for information.
     fn char_indices(&self) -> impl IntoIterator<Item = (usize, char)>;
 
-    /// Gets an iterator of substrings of this string view. This is designed
-    /// for string cloning.
+    /// Gets an iterator of substrings of this string view. The substrings are
+    /// divided for the implementation's convenience and are content agnostics.
+    ///
+    /// This is designed for string cloning.
     fn substrings_iter(&self) -> impl IntoIterator<Item = &str>;
 
+    /// See [`core::str::len`](https://doc.rust-lang.org/nightly/core/primitive.str.html#method.len)
     fn len(&self) -> usize;
 
+    /// See [`core::str::is_empty`](https://doc.rust-lang.org/nightly/core/primitive.str.html#method.is_empty)
     fn is_empty(&self) -> bool;
 }
 
@@ -63,7 +67,7 @@ impl TrStringView<str> for str {
     }
 }
 
-impl<'a> TrStringView<str> for &'a str {
+impl TrStringView<str> for &str {
     #[inline]
     fn chars(&self) -> impl IntoIterator<Item = char> {
         str::chars(self)
