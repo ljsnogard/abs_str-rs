@@ -66,7 +66,7 @@ where
         match self {
             StrRepr::Simple(simple) => write!(f, "{}", simple.as_ref()),
             Self::LargeText(large) => {
-                let mut it = large.substrings_iter().into_iter();
+                let mut it = large.substrings_iter();
                 if let Option::Some(s) = it.next() {
                     write!(f, "{}...<trunc>", s)
                 } else {
@@ -104,14 +104,10 @@ where
     fn as_ref(&self) -> &str {
         match self {
             StrRepr::Simple(s) => s.as_ref(),
-            StrRepr::LargeText(x) => {
-                let mut it = x.substrings_iter().into_iter();
-                if let Option::Some(s) = it.next() {
-                    s
-                } else {
-                    ""
-                }
-            }
+            StrRepr::LargeText(x) => x
+                .substrings_iter()
+                .next()
+                .unwrap_or("")
         }
     }
 }

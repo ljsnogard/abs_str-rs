@@ -11,5 +11,11 @@ license = "MIT/Apache-2.0"
 readme = "README.md"
 
 [features]
+default = ["serde", "str_alloc", "use_alloc"]
+
+str_alloc = ["use_alloc"]
+serde = ["dep:serde"]
 use_alloc = []
-default = ["use_alloc"]
+
+[dependencies]
+serde = { version = "1", optional = true }
