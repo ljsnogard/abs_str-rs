@@ -1,8 +1,10 @@
 extern crate alloc;
 
 use alloc::{alloc::Global, vec::Vec};
+#[cfg(feature = "nightly")]
+use core::alloc::{AllocatorClone, AllocatorNightly};
 use core::{
-    alloc::{Allocator, AllocatorClone, AllocatorNightly},
+    alloc::Allocator,
     borrow::Borrow,
     fmt,
     hash::{Hash, Hasher},
@@ -96,6 +98,7 @@ where
     /// Inserts a character into this `String` at a byte position.
     ///
     /// See [`std::string::String::insert`] for more details.
+    #[cfg(feature = "nightly")]
     pub fn insert(&mut self, idx: usize, ch: char)
     where
         A: AllocatorNightly,
@@ -115,6 +118,7 @@ where
     /// Removes a char from this `String` at a byte position and returns it.
     ///
     /// See [`std::string::String::remove`] for more details.
+    #[cfg(feature = "nightly")]
     pub fn remove(&mut self, idx: usize) -> char
     where
         A: AllocatorNightly,
@@ -133,6 +137,7 @@ where
     /// Splits the string into two at the given byte index.
     ///
     /// See [`std::string::String::split_off`] for more details.
+    #[cfg(feature = "nightly")]
     pub fn split_off(&mut self, at: usize) -> Self
     where
         A: AllocatorClone,
@@ -154,6 +159,7 @@ where
     /// Retains only the characters specified by the predicate.
     ///
     /// See [`std::string::String::retain`] for more details.
+    #[cfg(feature = "nightly")]
     pub fn retain<F>(&mut self, mut f: F)
     where
         A: AllocatorNightly,
@@ -440,8 +446,7 @@ where
 /// # Examples
 ///
 /// ```
-/// #![feature(allocator_api)]
-/// use string_alloc::{String, format_in};
+/// use abs_str::format_in;
 /// use std::alloc::Global;
 ///
 /// let name = "World";

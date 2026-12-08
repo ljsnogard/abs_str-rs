@@ -13,6 +13,11 @@ readme = "README.md"
 [features]
 default = ["serde", "str_alloc", "use_alloc"]
 
+# 默认构建只需要 stable：`String` 的常用方法基于已稳定的
+# `core::alloc::Allocator`。打开本 feature 才启用 nightly 的
+# `allocator_ext`（`AllocatorClone` / `AllocatorNightly`），并编译
+# `String::insert` / `remove` / `split_off` / `retain`。
+nightly = []
 str_alloc = ["use_alloc"]
 serde = ["dep:serde"]
 use_alloc = []
