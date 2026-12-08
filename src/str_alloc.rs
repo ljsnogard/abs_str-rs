@@ -12,7 +12,6 @@ use core::{
     str,
 };
 
-#[derive(Debug, Clone)]
 pub struct String<A = Global>
 where
     A: Allocator,
@@ -67,6 +66,10 @@ where
     /// See [`std::string::String::from_utf8_unchecked`] for more details.
     pub unsafe fn from_utf8_unchecked_in(vec: Vec<u8, A>) -> Self {
         Self { vec }
+    }
+
+    pub const fn as_str(&self) -> &str {
+        unsafe { str::from_utf8_unchecked(self.vec.as_slice()) }
     }
 
     /// Appends a given string slice onto the end of this `String`.
@@ -257,7 +260,25 @@ where
 {
     type Target = str;
     fn deref(&self) -> &Self::Target {
-        unsafe { str::from_utf8_unchecked(&self.vec) }
+        self.as_str()
+    }
+}
+
+impl<A> Clone for String<A>
+where
+    A: Allocator + Clone,
+{
+    fn clone(&self) -> Self {
+        String { vec: self.vec.clone() }
+    }
+}
+
+impl<A> fmt::Debug for String<A>
+where
+    A: Allocator,
+{
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        str::fmt(self.deref(), f)
     }
 }
 
